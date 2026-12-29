@@ -1,0 +1,25 @@
+{
+  "accounts": [
+    {
+      "name": "main",
+      "email": "you@example.com",
+      "password": "your-password"
+    }
+  ],
+  "settings": {
+    "browser_channel": "auto",
+    "window_position": "-2400,-2400",
+    "window_size": "1366,900",
+    "claim_limit_per_run": 10,
+    "claim_wait_seconds": 90,
+    "login_wait_seconds": 90,
+    "run_max_sleep_seconds": 300,
+    "region_block_recheck_seconds": 21600,
+    "error_backoff_seconds": 120,
+    "claim_settle_seconds": 1.5,
+    "solver": {
+      "provider": "",
+      "api_key": ""
+    }
+  }
+}

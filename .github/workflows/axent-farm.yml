@@ -1,0 +1,154 @@
+name: axent-farm
+
+on:
+  schedule:
+    # backup trigger only: the normal cadence is the self-dispatching chain below
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: axent-farm
+  cancel-in-progress: false
+
+jobs:
+  farm:
+    runs-on: ubuntu-latest
+    # max job runtime is 6h; 6 passes with 5 one-hour sleeps finish around ~5h10m
+    timeout-minutes: 350
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: cache camoufox browser
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/camoucat
+            ~/.cache/camoufox
+          key: camoufox-browser-${{ runner.os }}-v1
+
+      - name: deps
+        env:
+          # camoufox fetch asks api.github.com for the release; the anonymous 60 req/h pool is shared
+          # across the runner IP pool and returns 403, an authenticated token lifts that limit.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m pip install --disable-pip-version-check requests
+          if [ -z "${{ secrets.CAPSOLVER_KEY }}" ]; then
+            # free mode: Camoufox (anti-detect Firefox) under Xvfb, no captcha service
+            python -m pip install --disable-pip-version-check "camoufox[geoip]"
+            sudo apt-get update -qq && sudo apt-get install -y -qq libgtk-3-0 libx11-xcb1 libasound2t64 libdbus-glib-1-2 xvfb
+            python -m camoufox fetch
+          fi
+
+      - name: build config from secrets
+        env:
+          AXENT_EMAIL: ${{ secrets.AXENT_EMAIL }}
+          AXENT_PASSWORD: ${{ secrets.AXENT_PASSWORD }}
+          CAPSOLVER_KEY: ${{ secrets.CAPSOLVER_KEY }}
+          SOLVER_PROVIDER: ${{ vars.SOLVER_PROVIDER }}
+        run: |
+          python - <<'PY'
+          import json, os
+          email = os.environ.get("AXENT_EMAIL", "").strip()
+          password = os.environ.get("AXENT_PASSWORD", "")
+          key = os.environ.get("CAPSOLVER_KEY", "").strip()
+          if not email or not password:
+              raise SystemExit("set repo secrets AXENT_EMAIL and AXENT_PASSWORD (optional CAPSOLVER_KEY for solver mode)")
+          if key:
+              mode = "solver"
+              settings = {
+                  "solver": {"provider": (os.environ.get("SOLVER_PROVIDER") or "capsolver").strip(), "api_key": key},
+                  "error_backoff_seconds": 120,
+              }
+          else:
+              mode = "browser-camoufox"
+              settings = {
+                  "browser_engine": "camoufox",
+                  "login_wait_seconds": 120,
+                  "claim_wait_seconds": 120,
+                  "error_backoff_seconds": 120,
+              }
+          cfg = {"accounts": [{"name": "main", "email": email, "password": password}], "settings": settings}
+          with open("config.json", "w", encoding="utf-8") as fh:
+              json.dump(cfg, fh, indent=2)
+          print("mode:", mode)
+          PY
+
+      - name: farm loop (6 hourly passes)
+        run: |
+          # default GitHub shell uses -e; one failed pass must not abort the whole loop
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 0 1 2 3 4 5; do
+            echo "=== pass $i started $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
+            if grep -q '"solver"' config.json; then
+              python axent_farm.py once --account main
+            else
+              xvfb-run -a -s "-screen 0 1400x1000x24" python axent_farm.py once --account main
+            fi
+            rc=$?
+            echo "=== pass $i finished rc=$rc ==="
+
+            # persist only non-sensitive state; accounts/main/auth.json stays on the runner
+            # for the next pass and is never committed
+            for p in state.json farm.log; do
+              [ -e "$p" ] && git add -f "$p" || true
+            done
+            if ! git diff --cached --quiet; then
+              git commit -m "farm: $(date -u +%Y-%m-%dT%H:%MZ)"
+              pushed=0
+              for attempt in 1 2 3; do
+                if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                  pushed=1
+                  break
+                fi
+                git rebase --abort 2>/dev/null || true
+                sleep 5
+              done
+              [ "$pushed" = 1 ] && echo "state pushed" || echo "state push failed"
+            else
+              echo "no state changes"
+            fi
+
+            if [ "$i" -lt 5 ]; then
+              echo "sleeping until next hourly pass"
+              sleep 3600
+            fi
+          done
+
+      - name: dispatch next loop
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
+              -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/axent-farm.yml/dispatches" \
+              -d '{"ref":"main"}')
+            echo "dispatch attempt ${attempt}: HTTP ${code}"
+            [ "$code" = "204" ] && break
+            sleep 10
+          done
+          exit 0
+
+      - name: log excerpt
+        if: always()
+        run: |
+          tail -n 40 farm.log 2>/dev/null || true
+          exit 0

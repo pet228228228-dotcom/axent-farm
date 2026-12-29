@@ -1,0 +1,13 @@
+# accounts, runtime state and local config never belong in git
+config.json
+state.json
+farm.log
+accounts/
+__pycache__/
+*.pyc
+*.tmp
+install_out.txt
+publish_out.txt
+once*.txt
+debug/
+tools/
