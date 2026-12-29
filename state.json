@@ -2,15 +2,15 @@
   "accounts": {
     "main": {
       "name": "main",
-      "updated_at": "2026-12-29T12:48:07+00:00",
+      "updated_at": "2026-12-29T14:37:15+00:00",
       "ableToSpin": false,
-      "spinTimeLeft": -32422.053,
+      "spinTimeLeft": -38982.502,
       "claims_done": 5,
       "claim_stop": "limit-reached",
       "ableToClaim": true,
       "claimCapability": 0,
-      "claimTimeLeft": -47.869,
-      "balance": 266,
+      "claimTimeLeft": -45.699,
+      "balance": 281,
       "diamondBalance": 0,
       "spin_won": 3,
       "spin_at": "2026-12-29T03:46:30+00:00"
