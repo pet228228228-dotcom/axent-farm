@@ -505,3 +505,18 @@
 2026-12-30 07:01:53 INFO    main: claimed 5 drop(s) this pass (limit-reached)
 2026-12-30 07:01:55 INFO    main: balance=524, claim capability=0/5, spin ready=False
 2026-12-30 07:01:55 INFO    main: next pass in 59m30s
+2026-12-30 08:01:59 INFO    main: 5 claim(s) available, opening browser for Turnstile
+2026-12-30 08:02:00 DEBUG   main: browser up (camoufox)
+2026-12-30 08:02:12 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 08:02:14 INFO    main: claim 1/5 accepted
+2026-12-30 08:02:22 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 08:02:24 INFO    main: claim 2/5 accepted
+2026-12-30 08:02:32 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 08:02:34 INFO    main: claim 3/5 accepted
+2026-12-30 08:02:43 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 08:02:45 INFO    main: claim 4/5 accepted
+2026-12-30 08:02:53 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 08:02:54 INFO    main: claim 5/5 accepted
+2026-12-30 08:02:56 INFO    main: claimed 5 drop(s) this pass (limit-reached)
+2026-12-30 08:02:58 INFO    main: balance=539, claim capability=0/5, spin ready=False
+2026-12-30 08:02:58 INFO    main: next pass in 59m30s
