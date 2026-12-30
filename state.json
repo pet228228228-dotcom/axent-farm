@@ -2,18 +2,12 @@
   "accounts": {
     "main": {
       "name": "main",
-      "updated_at": "2026-12-30T16:19:30+00:00",
-      "ableToSpin": false,
-      "spinTimeLeft": -44547.652,
-      "claims_done": 0,
-      "claim_stop": "claim-timeout",
-      "ableToClaim": true,
-      "claimCapability": 5,
-      "claimTimeLeft": -11321.964,
-      "balance": 500,
-      "diamondBalance": 0,
+      "updated_at": "2026-12-30T16:23:37+00:00",
+      "error": "RuntimeError: login: Turnstile never enabled the Sign In button",
       "spin_won": 3,
-      "spin_at": "2026-12-30T03:54:54+00:00"
+      "spin_at": "2026-12-30T03:54:54+00:00",
+      "claims_done": 0,
+      "claim_stop": "claim-timeout"
     }
   }
 }
