@@ -612,3 +612,15 @@
 2026-12-30 14:15:02 WARNING main: no claim landed (claim-timeout)
 2026-12-30 14:15:05 INFO    main: balance=500, claim capability=5/5, spin ready=False
 2026-12-30 14:15:05 INFO    main: next pass in 9s
+2026-12-30 15:15:09 INFO    main: 5 claim(s) available, opening browser for Turnstile
+2026-12-30 15:15:11 DEBUG   main: browser up (camoufox)
+2026-12-30 15:15:23 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 15:17:15 INFO    debug saved: /home/runner/work/axent-farm/axent-farm/debug/claim_wait_main.png
+2026-12-30 15:17:15 DEBUG   debug: url: https://app.axenthost.com/claim
+2026-12-30 15:17:15 DEBUG   debug: cf boxes: [{'x': 411.98333740234375, 'y': 503.6000061035156, 'width': 300, 'height': 64.99996948242188}]
+2026-12-30 15:17:15 DEBUG   debug: frame https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rchCrcYRO: ''
+2026-12-30 15:17:15 DEBUG   debug: page: Claim | 500 | Go to Pro Platform | Premium | Servers | Credits | FREE | Christmas | Profile | Teams | Referral | Voucher | Support | Play Store | App Store | Log out | Claim 3 free credits |  | Drops every hour. Up to 5 claims per hour. |  | Claim 3 credits | Securing your claim... | 5/5 claims | Today | 183 | This week | 408 | Claims refill in | Ready | S
+2026-12-30 15:17:15 DEBUG   main: claim page not actionable (claim-timeout) state={'hasBtn': True, 'enabled': False, 'usedAll': False, 'blockedRegion': False, 'cookieGate': False, 'verify': 'Securing your claim...', 'pill': ''}
+2026-12-30 15:17:15 WARNING main: no claim landed (claim-timeout)
+2026-12-30 15:17:18 INFO    main: balance=500, claim capability=5/5, spin ready=False
+2026-12-30 15:17:18 INFO    main: next pass in 9s
