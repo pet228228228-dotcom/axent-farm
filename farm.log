@@ -408,3 +408,18 @@
 2026-12-30 00:52:42 INFO    main: browser login ok (token expires 2026-12-31T00:52:41.232Z)
 2026-12-30 00:52:44 INFO    main: balance=431, claim capability=0/5, spin ready=False
 2026-12-30 00:52:44 INFO    main: next pass in 57m40s
+2026-12-30 01:52:48 INFO    main: 5 claim(s) available, opening browser for Turnstile
+2026-12-30 01:52:51 DEBUG   main: browser up (camoufox)
+2026-12-30 01:53:01 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 01:53:03 INFO    main: claim 1/5 accepted
+2026-12-30 01:53:11 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 01:53:13 INFO    main: claim 2/5 accepted
+2026-12-30 01:53:21 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 01:53:23 INFO    main: claim 3/5 accepted
+2026-12-30 01:53:31 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 01:53:33 INFO    main: claim 4/5 accepted
+2026-12-30 01:53:41 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 01:53:43 INFO    main: claim 5/5 accepted
+2026-12-30 01:53:45 INFO    main: claimed 5 drop(s) this pass (limit-reached)
+2026-12-30 01:53:47 INFO    main: balance=446, claim capability=0/5, spin ready=False
+2026-12-30 01:53:47 INFO    main: next pass in 59m31s
