@@ -1,0 +1,58 @@
+name: turnstile-probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/camoucat
+            ~/.cache/camoufox
+          key: camoufox-browser-Linux-v1
+      - name: deps
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m pip install --disable-pip-version-check requests "camoufox[geoip]"
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgtk-3-0 libx11-xcb1 libasound2t64 libdbus-glib-1-2 xvfb
+          python -m camoufox fetch
+      - name: probe linux
+        env:
+          AXENT_EMAIL: ${{ secrets.AXENT_EMAIL }}
+          AXENT_PASSWORD: ${{ secrets.AXENT_PASSWORD }}
+        run: xvfb-run -a -s "-screen 0 1400x1000x24" python probe_turnstile.py
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/AppData/Local/camoucat
+            ~/AppData/Local/camoufox
+          key: camoufox-browser-Windows-v1
+      - name: deps
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m pip install --disable-pip-version-check requests "camoufox[geoip]"
+          python -m camoufox fetch
+      - name: probe windows
+        env:
+          AXENT_EMAIL: ${{ secrets.AXENT_EMAIL }}
+          AXENT_PASSWORD: ${{ secrets.AXENT_PASSWORD }}
+        run: python probe_turnstile.py
