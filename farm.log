@@ -888,3 +888,22 @@ Traceback (most recent call last):
   File "/home/runner/work/axent-farm/axent-farm/axent_farm.py", line 615, in _browser_login_async
     raise RuntimeError("login: Turnstile never enabled the Sign In button")
 RuntimeError: login: Turnstile never enabled the Sign In button
+2026-12-30 23:01:21 INFO    main: no usable cached session, logging in
+2026-12-30 23:01:26 DEBUG   main: browser up (camoufox)
+2026-12-30 23:01:55 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2026-12-30 23:02:00 INFO    main: browser login ok (token expires 2026-12-31T23:01:59.070Z)
+2026-12-30 23:02:02 INFO    main: 5 claim(s) available, opening browser for Turnstile
+2026-12-30 23:02:03 DEBUG   main: browser up (camoufox)
+2026-12-30 23:02:20 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 23:02:22 INFO    main: claim 1/5 accepted
+2026-12-30 23:02:31 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 23:02:33 INFO    main: claim 2/5 accepted
+2026-12-30 23:02:43 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 23:02:45 INFO    main: claim 3/5 accepted
+2026-12-30 23:02:54 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 23:02:56 INFO    main: claim 4/5 accepted
+2026-12-30 23:03:06 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-30 23:03:07 INFO    main: claim 5/5 accepted
+2026-12-30 23:03:10 INFO    main: claimed 5 drop(s) this pass (limit-reached)
+2026-12-30 23:03:12 INFO    main: balance=260, claim capability=0/5, spin ready=False
+2026-12-30 23:03:12 INFO    main: next pass in 59m24s
