@@ -565,3 +565,9 @@
 2026-12-30 11:06:06 INFO    main: claimed 5 drop(s) this pass (limit-reached)
 2026-12-30 11:06:08 INFO    main: balance=533, claim capability=0/5, spin ready=False
 2026-12-30 11:06:08 INFO    main: next pass in 59m29s
+2026-12-30 11:08:40 INFO    main: no usable cached session, logging in
+2026-12-30 11:08:47 DEBUG   main: browser up (camoufox)
+2026-12-30 11:09:15 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2026-12-30 11:09:19 INFO    main: browser login ok (token expires 2026-12-31T11:09:18.054Z)
+2026-12-30 11:09:22 INFO    main: balance=533, claim capability=0/5, spin ready=False
+2026-12-30 11:09:22 INFO    main: next pass in 56m15s
