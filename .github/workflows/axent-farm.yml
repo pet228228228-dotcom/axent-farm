@@ -2,7 +2,7 @@ name: axent-farm
 
 on:
   schedule:
-    # backup trigger only: the normal cadence is the self-dispatching chain below
+    # backup trigger only: normal cadence is the self-dispatching chain below
     - cron: "17 * * * *"
   workflow_dispatch:
 
@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   farm:
-    runs-on: ubuntu-latest
+    # Windows runner passes Turnstile (win-default probe: 41s); Linux runner stopped passing it.
+    runs-on: windows-latest
     # max job runtime is 6h; 6 passes with 5 one-hour sleeps finish around ~5h10m
     timeout-minutes: 350
     steps:
@@ -34,25 +35,23 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/camoucat
-            ~/.cache/camoufox
+            ~/AppData/Local/camoucat
+            ~/AppData/Local/camoufox
           key: camoufox-browser-${{ runner.os }}-v1
 
       - name: deps
         env:
-          # camoufox fetch asks api.github.com for the release; the anonymous 60 req/h pool is shared
-          # across the runner IP pool and returns 403, an authenticated token lifts that limit.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CAPSOLVER_KEY: ${{ secrets.CAPSOLVER_KEY }}
         run: |
           python -m pip install --disable-pip-version-check requests
-          if [ -z "${{ secrets.CAPSOLVER_KEY }}" ]; then
-            # free mode: Camoufox (anti-detect Firefox) under Xvfb, no captcha service
+          if (-not $env:CAPSOLVER_KEY) {
             python -m pip install --disable-pip-version-check "camoufox[geoip]"
-            sudo apt-get update -qq && sudo apt-get install -y -qq libgtk-3-0 libx11-xcb1 libasound2t64 libdbus-glib-1-2 xvfb
             python -m camoufox fetch
-          fi
+          }
 
       - name: build config from secrets
+        shell: bash
         env:
           AXENT_EMAIL: ${{ secrets.AXENT_EMAIL }}
           AXENT_PASSWORD: ${{ secrets.AXENT_PASSWORD }}
@@ -87,18 +86,16 @@ jobs:
           PY
 
       - name: farm loop (6 hourly passes)
+        shell: bash
         run: |
           # default GitHub shell uses -e; one failed pass must not abort the whole loop
           set +e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.autocrlf false
           for i in 0 1 2 3 4 5; do
             echo "=== pass $i started $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
-            if grep -q '"solver"' config.json; then
-              python axent_farm.py once --account main
-            else
-              xvfb-run -a -s "-screen 0 1400x1000x24" python axent_farm.py once --account main
-            fi
+            python axent_farm.py once --account main
             rc=$?
             echo "=== pass $i finished rc=$rc ==="
 
@@ -131,16 +128,12 @@ jobs:
 
       - name: dispatch next loop
         if: success()
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for attempt in 1 2 3; do
-            code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
-              -H "Authorization: Bearer ${GITHUB_TOKEN}" \
-              -H "Accept: application/vnd.github+json" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/axent-farm.yml/dispatches" \
-              -d '{"ref":"main"}')
+            code=$(python -c "import os,requests; r=requests.post('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/workflows/axent-farm.yml/dispatches', headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}, json={'ref':'main'}, timeout=30); print(r.status_code)")
             echo "dispatch attempt ${attempt}: HTTP ${code}"
             [ "$code" = "204" ] && break
             sleep 10
@@ -149,6 +142,7 @@ jobs:
 
       - name: log excerpt
         if: always()
+        shell: bash
         run: |
           tail -n 40 farm.log 2>/dev/null || true
           exit 0
