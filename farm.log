@@ -1024,3 +1024,18 @@ RuntimeError: login: Turnstile never enabled the Sign In button
 2026-12-31 10:22:09 INFO    main: claimed 5 drop(s) this pass (limit-reached)
 2026-12-31 10:22:11 INFO    main: balance=429, claim capability=0/5, spin ready=False
 2026-12-31 10:22:11 INFO    main: next pass in 59m25s
+2026-12-31 11:22:16 INFO    main: 5 claim(s) available, opening browser for Turnstile
+2026-12-31 11:22:18 DEBUG   main: browser up (camoufox)
+2026-12-31 11:22:32 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-31 11:22:34 INFO    main: claim 1/5 accepted
+2026-12-31 11:22:43 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-31 11:22:45 INFO    main: claim 2/5 accepted
+2026-12-31 11:22:53 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-31 11:22:55 INFO    main: claim 3/5 accepted
+2026-12-31 11:23:04 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-31 11:23:06 INFO    main: claim 4/5 accepted
+2026-12-31 11:23:15 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2026-12-31 11:23:17 INFO    main: claim 5/5 accepted
+2026-12-31 11:23:19 INFO    main: claimed 5 drop(s) this pass (limit-reached)
+2026-12-31 11:23:22 INFO    main: balance=444, claim capability=0/5, spin ready=False
+2026-12-31 11:23:22 INFO    main: next pass in 59m27s
