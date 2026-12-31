@@ -55,6 +55,8 @@ jobs:
         env:
           AXENT_EMAIL: ${{ secrets.AXENT_EMAIL }}
           AXENT_PASSWORD: ${{ secrets.AXENT_PASSWORD }}
+          AXENT_EMAIL_2: ${{ secrets.AXENT_EMAIL_2 }}
+          AXENT_PASSWORD_2: ${{ secrets.AXENT_PASSWORD_2 }}
           CAPSOLVER_KEY: ${{ secrets.CAPSOLVER_KEY }}
           SOLVER_PROVIDER: ${{ vars.SOLVER_PROVIDER }}
         run: |
@@ -79,7 +81,13 @@ jobs:
                   "claim_wait_seconds": 120,
                   "error_backoff_seconds": 120,
               }
-          cfg = {"accounts": [{"name": "main", "email": email, "password": password}], "settings": settings}
+          accounts = [{"name": "main", "email": email, "password": password}]
+          email2 = os.environ.get("AXENT_EMAIL_2", "").strip()
+          password2 = os.environ.get("AXENT_PASSWORD_2", "")
+          if email2 and password2:
+              accounts.append({"name": "second", "email": email2, "password": password2})
+          cfg = {"accounts": accounts, "settings": settings}
+          print("accounts:", ", ".join(a["name"] for a in accounts))
           with open("config.json", "w", encoding="utf-8") as fh:
               json.dump(cfg, fh, indent=2)
           print("mode:", mode)
@@ -95,7 +103,7 @@ jobs:
           git config core.autocrlf false
           for i in 0 1 2 3 4 5; do
             echo "=== pass $i started $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
-            python axent_farm.py once --account main
+            python axent_farm.py once
             rc=$?
             echo "=== pass $i finished rc=$rc ==="
 
