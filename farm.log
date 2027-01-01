@@ -1540,3 +1540,15 @@ RuntimeError: login: Turnstile never enabled the Sign In button
 2027-01-01 03:19:23 INFO    second: claimed 5 drop(s) this pass (limit-reached)
 2027-01-01 03:19:25 INFO    second: balance=242, claim capability=0/5, spin ready=False
 2027-01-01 03:19:25 INFO    second: next pass in 59m25s
+2027-01-01 03:20:46 INFO    main: no usable cached session, logging in
+2027-01-01 03:20:49 DEBUG   main: browser up (camoufox)
+2027-01-01 03:21:21 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 03:21:27 INFO    main: browser login ok (token expires 2027-01-02T03:21:25.790Z)
+2027-01-01 03:21:30 INFO    main: balance=545, claim capability=0/5, spin ready=False
+2027-01-01 03:21:30 INFO    main: next pass in 47m51s
+2027-01-01 03:21:30 INFO    second: no usable cached session, logging in
+2027-01-01 03:21:32 DEBUG   second: browser up (camoufox)
+2027-01-01 03:22:12 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 03:22:16 INFO    second: browser login ok (token expires 2027-01-02T03:22:15.635Z)
+2027-01-01 03:22:20 INFO    second: balance=242, claim capability=0/5, spin ready=False
+2027-01-01 03:22:20 INFO    second: next pass in 56m31s
