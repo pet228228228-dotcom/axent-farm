@@ -2102,3 +2102,21 @@ RuntimeError: login: Turnstile never enabled the Sign In button
 2027-01-01 17:56:50 INFO    third: claimed 5 drop(s) this pass (limit-reached)
 2027-01-01 17:56:52 INFO    third: balance=75, claim capability=0/5, spin ready=False
 2027-01-01 17:56:52 INFO    third: next pass in 59m27s
+2027-01-01 17:58:27 INFO    main: no usable cached session, logging in
+2027-01-01 17:58:30 DEBUG   main: browser up (camoufox)
+2027-01-01 17:59:07 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 17:59:11 INFO    main: browser login ok (token expires 2027-01-02T17:59:10.489Z)
+2027-01-01 17:59:15 INFO    main: balance=343, claim capability=0/5, spin ready=False
+2027-01-01 17:59:15 INFO    main: next pass in 54m52s
+2027-01-01 17:59:15 INFO    second: no usable cached session, logging in
+2027-01-01 17:59:16 DEBUG   second: browser up (camoufox)
+2027-01-01 17:59:47 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 17:59:51 INFO    second: browser login ok (token expires 2027-01-02T17:59:50.096Z)
+2027-01-01 17:59:54 INFO    second: balance=75, claim capability=0/5, spin ready=False
+2027-01-01 17:59:54 INFO    second: next pass in 55m19s
+2027-01-01 17:59:54 INFO    third: no usable cached session, logging in
+2027-01-01 17:59:55 DEBUG   third: browser up (camoufox)
+2027-01-01 18:00:33 DEBUG   turnstile: clicked checkbox at 215,538 (box 300x65 at 191,506)
+2027-01-01 18:00:37 INFO    third: browser login ok (token expires 2027-01-02T18:00:35.984Z)
+2027-01-01 18:00:39 INFO    third: balance=75, claim capability=0/5, spin ready=False
+2027-01-01 18:00:39 INFO    third: next pass in 55m39s
