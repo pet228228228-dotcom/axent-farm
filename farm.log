@@ -1857,3 +1857,23 @@ RuntimeError: login: Turnstile never enabled the Sign In button
 2027-01-01 12:30:48 INFO    third: browser login ok (token expires 2027-01-02T12:30:47.346Z)
 2027-01-01 12:30:51 INFO    third: balance=16, claim capability=0/5, spin ready=False
 2027-01-01 12:30:51 INFO    third: next pass in 50m26s
+2027-01-01 12:36:56 INFO    main: no usable cached session, logging in
+2027-01-01 12:37:00 DEBUG   main: browser up (camoufox)
+2027-01-01 12:37:37 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 12:37:42 INFO    main: browser login ok (token expires 2027-01-02T12:37:40.799Z)
+2027-01-01 12:37:46 INFO    main: balance=508, claim capability=0/5, spin ready=False
+2027-01-01 12:37:46 INFO    main: next pass in 4m12s
+2027-01-01 12:37:46 INFO    second: no usable cached session, logging in
+2027-01-01 12:37:47 DEBUG   second: browser up (camoufox)
+2027-01-01 12:38:33 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 12:38:37 INFO    second: browser login ok (token expires 2027-01-02T12:38:35.840Z)
+2027-01-01 12:38:40 INFO    second: deposited 363 credits into team 14c6cc4e-b41c-45af-96e9-a6cc8cc43023
+2027-01-01 12:38:40 INFO    second: balance=0, claim capability=0/5, spin ready=False
+2027-01-01 12:38:40 INFO    second: next pass in 4m26s
+2027-01-01 12:38:40 INFO    third: no usable cached session, logging in
+2027-01-01 12:38:41 DEBUG   third: browser up (camoufox)
+2027-01-01 12:39:12 DEBUG   turnstile: clicked checkbox at 215,538 (box 300x65 at 191,506)
+2027-01-01 12:39:16 INFO    third: browser login ok (token expires 2027-01-02T12:39:15.046Z)
+2027-01-01 12:39:19 INFO    third: deposited 15 credits into team 14c6cc4e-b41c-45af-96e9-a6cc8cc43023
+2027-01-01 12:39:19 INFO    third: balance=0, claim capability=0/5, spin ready=False
+2027-01-01 12:39:19 INFO    third: next pass in 41m58s
