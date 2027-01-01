@@ -2,33 +2,33 @@
   "accounts": {
     "main": {
       "name": "main",
-      "updated_at": "2027-01-01T08:36:01+00:00",
+      "updated_at": "2027-01-01T09:37:49+00:00",
       "ableToSpin": false,
-      "spinTimeLeft": -15215.24,
+      "spinTimeLeft": -18856.604,
+      "claims_done": 5,
+      "claim_stop": "limit-reached",
       "ableToClaim": true,
       "claimCapability": 0,
-      "claimTimeLeft": -251.748,
-      "balance": 623,
+      "claimTimeLeft": -46.855,
+      "balance": 598,
       "diamondBalance": 0,
       "spin_won": 3,
-      "spin_at": "2027-01-01T04:22:25+00:00",
-      "claims_done": 5,
-      "claim_stop": "limit-reached"
+      "spin_at": "2027-01-01T04:22:25+00:00"
     },
     "second": {
       "name": "second",
-      "updated_at": "2027-01-01T08:36:37+00:00",
+      "updated_at": "2027-01-01T09:38:58+00:00",
       "ableToSpin": false,
-      "spinTimeLeft": -75629.259,
+      "spinTimeLeft": -79304.082,
+      "claims_done": 5,
+      "claim_stop": "limit-reached",
       "ableToClaim": true,
       "claimCapability": 0,
-      "claimTimeLeft": -218.996,
-      "balance": 317,
+      "claimTimeLeft": -47.434,
+      "balance": 332,
       "diamondBalance": 0,
       "spin_won": 2,
-      "spin_at": "2026-12-31T11:36:06+00:00",
-      "claims_done": 5,
-      "claim_stop": "limit-reached"
+      "spin_at": "2026-12-31T11:36:06+00:00"
     }
   }
 }
