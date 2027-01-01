@@ -2,54 +2,54 @@
   "accounts": {
     "main": {
       "name": "main",
-      "updated_at": "2027-01-01T23:16:05+00:00",
+      "updated_at": "2027-01-01T23:20:52+00:00",
       "ableToSpin": false,
-      "spinTimeLeft": -67951.999,
-      "claims_done": 5,
-      "claim_stop": "limit-reached",
+      "spinTimeLeft": -68305.716,
       "ableToClaim": true,
       "claimCapability": 0,
-      "claimTimeLeft": -48.536,
+      "claimTimeLeft": -334.847,
       "balance": 338,
       "diamondBalance": 0,
       "spin_won": 3,
-      "spin_at": "2027-01-01T04:22:25+00:00"
+      "spin_at": "2027-01-01T04:22:25+00:00",
+      "claims_done": 5,
+      "claim_stop": "limit-reached"
     },
     "second": {
       "name": "second",
-      "updated_at": "2027-01-01T23:17:13+00:00",
+      "updated_at": "2027-01-01T23:21:39+00:00",
       "ableToSpin": false,
-      "spinTimeLeft": -41613.023,
-      "claims_done": 5,
-      "claim_stop": "limit-reached",
+      "spinTimeLeft": -41943.813,
       "ableToClaim": true,
       "claimCapability": 0,
-      "claimTimeLeft": -48.297,
+      "claimTimeLeft": -313.878,
       "balance": 150,
       "diamondBalance": 0,
       "team_deposit_day": "2027-01-01",
       "team_deposit_amount": 363,
       "team_deposit_at": "2027-01-01T12:38:40+00:00",
       "spin_won": 1,
-      "spin_at": "2027-01-01T11:42:34+00:00"
+      "spin_at": "2027-01-01T11:42:34+00:00",
+      "claims_done": 5,
+      "claim_stop": "limit-reached"
     },
     "third": {
       "name": "third",
-      "updated_at": "2027-01-01T23:18:21+00:00",
+      "updated_at": "2027-01-01T23:22:20+00:00",
       "ableToSpin": false,
-      "spinTimeLeft": -39391.595,
-      "claims_done": 5,
-      "claim_stop": "limit-reached",
+      "spinTimeLeft": -39695.48,
       "ableToClaim": true,
       "claimCapability": 0,
-      "claimTimeLeft": -49.052,
+      "claimTimeLeft": -287.432,
       "balance": 150,
       "diamondBalance": 0,
       "team_deposit_day": "2027-01-01",
       "team_deposit_amount": 15,
       "team_deposit_at": "2027-01-01T12:39:19+00:00",
       "spin_won": 1,
-      "spin_at": "2027-01-01T12:20:43+00:00"
+      "spin_at": "2027-01-01T12:20:43+00:00",
+      "claims_done": 5,
+      "claim_stop": "limit-reached"
     }
   }
 }
