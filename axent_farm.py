@@ -765,6 +765,23 @@ async def _browser_claim_async(acct: dict, cfg: dict, want: int) -> tuple[int, s
 
 # --------------------------------------------------------------------------- farm pass
 
+def accept_pending_team_invite(acct: dict, token: str, cfg: dict) -> None:
+    team_id = str((cfg.get("settings") or {}).get("team_id") or "").strip()
+    if not team_id:
+        return
+    try:
+        st = api("GET", f"teams/{team_id}/invite/status", token, timeout=20)
+        if st.status_code != 200 or jbody(st).get("ok") is not True:
+            return
+        r = api("PATCH", f"teams/{team_id}/invite", token, timeout=20)
+        if r.status_code == 200:
+            log.info("%s: accepted team invite for %s", acct["name"], team_id)
+        else:
+            log.warning("%s: team invite accept rejected (%d): %s", acct["name"], r.status_code, api_error_text(r))
+    except requests.RequestException as exc:
+        log.warning("%s: team invite check failed: %s", acct["name"], exc)
+
+
 def farm_account(acct: dict, cfg: dict, state: dict) -> dict:
     s = cfg["settings"]
     prev = state.get("accounts", {}).get(acct["name"], {})
@@ -780,6 +797,8 @@ def farm_account(acct: dict, cfg: dict, state: dict) -> dict:
             infos = api("GET", "users/infos", token)
         if infos.status_code != 200:
             raise RuntimeError(f"users/infos {infos.status_code}: {api_error_text(infos)}")
+
+        accept_pending_team_invite(acct, token, cfg)
 
         # ---- daily wheel (no captcha on this endpoint; token field is sent empty by the web client)
         spin_info = api("GET", "users/spin/informations", token)

@@ -83,6 +83,7 @@ jobs:
                   "claim_wait_seconds": 120,
                   "error_backoff_seconds": 120,
               }
+          settings["team_id"] = "14c6cc4e-b41c-45af-96e9-a6cc8cc43023"
           accounts = [{"name": "main", "email": email, "password": password}]
           email2 = os.environ.get("AXENT_EMAIL_2", "").strip()
           password2 = os.environ.get("AXENT_PASSWORD_2", "")
