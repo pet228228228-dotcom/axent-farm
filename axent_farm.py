@@ -782,6 +782,42 @@ def accept_pending_team_invite(acct: dict, token: str, cfg: dict) -> None:
         log.warning("%s: team invite check failed: %s", acct["name"], exc)
 
 
+def deposit_team_daily(acct: dict, token: str, cfg: dict, entry: dict, prev: dict) -> None:
+    s = cfg.get("settings") or {}
+    team_id = str(s.get("team_id") or "").strip()
+    deposit_accounts = [str(x) for x in (s.get("team_deposit_accounts") or [])]
+    if not team_id or acct["name"] not in deposit_accounts:
+        return
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if prev.get("team_deposit_day") == day:
+        entry["team_deposit_day"] = day
+        for key in ("team_deposit_amount", "team_deposit_at"):
+            if key in prev:
+                entry[key] = prev[key]
+        return
+    amount = int(entry.get("balance") or 0)
+    if amount <= 0:
+        return
+    try:
+        r = api(
+            "PATCH",
+            f"teams/{team_id}/balance",
+            token,
+            {"currency": "credit", "amount": amount},
+            timeout=20,
+        )
+        if r.status_code == 200:
+            entry["balance"] = int(entry.get("balance") or 0) - amount
+            entry["team_deposit_day"] = day
+            entry["team_deposit_amount"] = amount
+            entry["team_deposit_at"] = iso_now()
+            log.info("%s: deposited %d credits into team %s", acct["name"], amount, team_id)
+        else:
+            log.warning("%s: team deposit rejected (%d): %s", acct["name"], r.status_code, api_error_text(r))
+    except requests.RequestException as exc:
+        log.warning("%s: team deposit failed: %s", acct["name"], exc)
+
+
 def farm_account(acct: dict, cfg: dict, state: dict) -> dict:
     s = cfg["settings"]
     prev = state.get("accounts", {}).get(acct["name"], {})
@@ -862,6 +898,7 @@ def farm_account(acct: dict, cfg: dict, state: dict) -> dict:
             data = jbody(infos)
             entry["balance"] = data.get("balance")
             entry["diamondBalance"] = data.get("diamondBalance")
+        deposit_team_daily(acct, token, cfg, entry, prev)
 
         log.info(
             "%s: balance=%s, claim capability=%s/5, spin ready=%s",
@@ -870,7 +907,8 @@ def farm_account(acct: dict, cfg: dict, state: dict) -> dict:
     except Exception as exc:
         entry["error"] = f"{type(exc).__name__}: {exc}"
         log.exception("%s: pass failed", acct["name"])
-    for carry in ("spin_won", "spin_at", "claims_done", "claim_stop"):
+    for carry in ("spin_won", "spin_at", "claims_done", "claim_stop",
+                  "team_deposit_day", "team_deposit_amount", "team_deposit_at"):
         if carry not in entry and carry in prev:
             entry[carry] = prev[carry]
     entry["updated_at"] = iso_now()
