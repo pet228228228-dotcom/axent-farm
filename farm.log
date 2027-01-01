@@ -1806,3 +1806,35 @@ RuntimeError: login: Turnstile never enabled the Sign In button
 2027-01-01 11:43:36 INFO    second: claimed 5 drop(s) this pass (limit-reached)
 2027-01-01 11:43:38 INFO    second: balance=363, claim capability=0/5, spin ready=False
 2027-01-01 11:43:38 INFO    second: next pass in 59m29s
+2027-01-01 12:18:26 INFO    main: no usable cached session, logging in
+2027-01-01 12:18:29 DEBUG   main: browser up (camoufox)
+2027-01-01 12:18:57 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 12:19:02 INFO    main: browser login ok (token expires 2027-01-02T12:19:01.162Z)
+2027-01-01 12:19:05 INFO    main: balance=508, claim capability=0/5, spin ready=False
+2027-01-01 12:19:05 INFO    main: next pass in 22m54s
+2027-01-01 12:19:05 INFO    second: no usable cached session, logging in
+2027-01-01 12:19:05 DEBUG   second: browser up (camoufox)
+2027-01-01 12:19:43 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 12:19:47 INFO    second: browser login ok (token expires 2027-01-02T12:19:46.275Z)
+2027-01-01 12:19:50 INFO    second: balance=363, claim capability=0/5, spin ready=False
+2027-01-01 12:19:50 INFO    second: next pass in 23m16s
+2027-01-01 12:19:50 INFO    third: no usable cached session, logging in
+2027-01-01 12:19:51 DEBUG   third: browser up (camoufox)
+2027-01-01 12:20:37 DEBUG   turnstile: clicked checkbox at 214,538 (box 300x65 at 190,506)
+2027-01-01 12:20:41 INFO    third: browser login ok (token expires 2027-01-02T12:20:39.827Z)
+2027-01-01 12:20:43 INFO    third: daily spin won +1 credits
+2027-01-01 12:20:43 INFO    third: 5 claim(s) available, opening browser for Turnstile
+2027-01-01 12:20:44 DEBUG   third: browser up (camoufox)
+2027-01-01 12:20:59 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-01 12:21:02 INFO    third: claim 1/5 accepted
+2027-01-01 12:21:11 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-01 12:21:13 INFO    third: claim 2/5 accepted
+2027-01-01 12:21:21 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-01 12:21:24 INFO    third: claim 3/5 accepted
+2027-01-01 12:21:32 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-01 12:21:34 INFO    third: claim 4/5 accepted
+2027-01-01 12:21:42 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-01 12:21:45 INFO    third: claim 5/5 accepted
+2027-01-01 12:21:47 INFO    third: claimed 5 drop(s) this pass (limit-reached)
+2027-01-01 12:21:49 INFO    third: balance=16, claim capability=0/5, spin ready=False
+2027-01-01 12:21:50 INFO    third: next pass in 59m27s
