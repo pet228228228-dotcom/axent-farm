@@ -57,6 +57,8 @@ jobs:
           AXENT_PASSWORD: ${{ secrets.AXENT_PASSWORD }}
           AXENT_EMAIL_2: ${{ secrets.AXENT_EMAIL_2 }}
           AXENT_PASSWORD_2: ${{ secrets.AXENT_PASSWORD_2 }}
+          AXENT_EMAIL_3: ${{ secrets.AXENT_EMAIL_3 }}
+          AXENT_PASSWORD_3: ${{ secrets.AXENT_PASSWORD_3 }}
           CAPSOLVER_KEY: ${{ secrets.CAPSOLVER_KEY }}
           SOLVER_PROVIDER: ${{ vars.SOLVER_PROVIDER }}
         run: |
@@ -86,6 +88,10 @@ jobs:
           password2 = os.environ.get("AXENT_PASSWORD_2", "")
           if email2 and password2:
               accounts.append({"name": "second", "email": email2, "password": password2})
+          email3 = os.environ.get("AXENT_EMAIL_3", "").strip()
+          password3 = os.environ.get("AXENT_PASSWORD_3", "")
+          if email3 and password3:
+              accounts.append({"name": "third", "email": email3, "password": password3})
           cfg = {"accounts": accounts, "settings": settings}
           print("accounts:", ", ".join(a["name"] for a in accounts))
           with open("config.json", "w", encoding="utf-8") as fh:
