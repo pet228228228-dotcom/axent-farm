@@ -2656,3 +2656,48 @@ RuntimeError: login: Turnstile never enabled the Sign In button
 2027-01-02 05:49:26 INFO    third: claimed 5 drop(s) this pass (limit-reached)
 2027-01-02 05:49:28 INFO    third: balance=75, claim capability=0/5, spin ready=False
 2027-01-02 05:49:28 INFO    third: next pass in 59m25s
+2027-01-02 06:49:34 INFO    main: 5 claim(s) available, opening browser for Turnstile
+2027-01-02 06:49:36 DEBUG   main: browser up (camoufox)
+2027-01-02 06:49:50 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:49:53 INFO    main: claim 1/5 accepted
+2027-01-02 06:50:01 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:50:03 INFO    main: claim 2/5 accepted
+2027-01-02 06:50:13 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:50:15 INFO    main: claim 3/5 accepted
+2027-01-02 06:50:24 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:50:26 INFO    main: claim 4/5 accepted
+2027-01-02 06:50:35 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:50:37 INFO    main: claim 5/5 accepted
+2027-01-02 06:50:40 INFO    main: claimed 5 drop(s) this pass (limit-reached)
+2027-01-02 06:50:42 INFO    main: balance=445, claim capability=0/5, spin ready=False
+2027-01-02 06:50:42 INFO    main: next pass in 59m24s
+2027-01-02 06:50:45 INFO    second: 5 claim(s) available, opening browser for Turnstile
+2027-01-02 06:50:46 DEBUG   second: browser up (camoufox)
+2027-01-02 06:51:02 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:51:04 INFO    second: claim 1/5 accepted
+2027-01-02 06:51:13 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:51:15 INFO    second: claim 2/5 accepted
+2027-01-02 06:51:24 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:51:26 INFO    second: claim 3/5 accepted
+2027-01-02 06:51:36 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:51:37 INFO    second: claim 4/5 accepted
+2027-01-02 06:51:47 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:51:49 INFO    second: claim 5/5 accepted
+2027-01-02 06:51:51 INFO    second: claimed 5 drop(s) this pass (limit-reached)
+2027-01-02 06:51:54 INFO    second: balance=90, claim capability=0/5, spin ready=False
+2027-01-02 06:51:54 INFO    second: next pass in 59m25s
+2027-01-02 06:51:57 INFO    third: 5 claim(s) available, opening browser for Turnstile
+2027-01-02 06:51:58 DEBUG   third: browser up (camoufox)
+2027-01-02 06:52:14 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:52:16 INFO    third: claim 1/5 accepted
+2027-01-02 06:52:25 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:52:27 INFO    third: claim 2/5 accepted
+2027-01-02 06:52:36 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:52:38 INFO    third: claim 3/5 accepted
+2027-01-02 06:52:47 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:52:49 INFO    third: claim 4/5 accepted
+2027-01-02 06:52:58 DEBUG   turnstile: clicked checkbox at 436,536 (box 300x65 at 412,504)
+2027-01-02 06:53:00 INFO    third: claim 5/5 accepted
+2027-01-02 06:53:02 INFO    third: claimed 5 drop(s) this pass (limit-reached)
+2027-01-02 06:53:05 INFO    third: balance=90, claim capability=0/5, spin ready=False
+2027-01-02 06:53:05 INFO    third: next pass in 59m26s
